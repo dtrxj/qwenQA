@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P01 登录与注册 — QwenQA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'rose-accent': '#DB2777',
+        'rose-container': '#FCE7F3',
+        'on-rose-container': '#9D174D',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#B45309',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#92400E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F4F5F6',
+        'light-on-background': '#111827',
+        'light-surface': '#F4F5F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FA',
+        'light-surface-container': '#F1F3F5',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#626875',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#141416',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#91A7FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FCD34D',
+        'dark-on-tertiary': '#451A03',
+        'dark-tertiary-container': '#78350F',
+        'dark-on-tertiary-container': '#FEF3C7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0C1322',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#0C1322',
+        'dark-surface-dim': '#070E1D',
+        'dark-surface-bright': '#1F2937',
+        'dark-surface-container-lowest': '#111827',
+        'dark-surface-container-low': '#141B2B',
+        'dark-surface-container': '#191F2F',
+        'dark-surface-container-high': '#232A3A',
+        'dark-surface-container-highest': '#2E3545',
+        'dark-on-surface': '#F3F4F6',
+        'dark-surface-variant': '#374151',
+        'dark-on-surface-variant': '#A5ACB6',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#374151',
+        'dark-inverse-surface': '#F3F4F6',
+        'dark-inverse-on-surface': '#111827',
+        'dark-inverse-primary': '#1D4ED8',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Chivo"', 'sans-serif'],
+        'headline': ['"Chivo"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Minimal Brand Header -->
+  <header class="w-full max-w-6xl mx-auto flex items-center justify-between py-gutter-sm">
+    <div class="flex items-center gap-gutter-sm">
+      <div class="w-9 h-9 rounded-md bg-warning flex items-center justify-center text-on-warning shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+      </div>
+      <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">QwenQA</span>
+    </div>
+    <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">基于 Qwen 的 Web 测试用例生成与质量评估系统</span>
+  </header>
+
+  <!-- Centered Auth Card -->
+  <main class="w-full max-w-md mx-auto my-auto py-gutter-xl">
+    <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-section shadow-sm flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs text-center">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">欢迎使用 QwenQA</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">登录或创建账号以管理测试项目与五维质量评估</p>
+      </div>
+
+      <!-- Segmented Auth Mode Tabs (P01 登录 / P02 注册) -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="账号操作" class="grid grid-cols-2 p-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" tabindex="0" onclick="switchAuthTab(&#39;login&#39;)" class="py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">登录</span>
+          </button>
+          <button role="tab" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1" onclick="switchAuthTab(&#39;register&#39;)" class="py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">注册账号</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- P01 Login Panel -->
+      <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">账号标识</span>
+          <input type="text" placeholder="请输入邮箱或工号，例如 lin.wei@company.cn" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">登录密码</span>
+          <div class="relative flex items-center">
+            <input id="login-pwd" type="password" placeholder="请输入密码" class="w-full px-3.5 py-2.5 pr-10 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button type="button" onclick="togglePwd(&#39;login-pwd&#39;, this)" aria-label="切换密码可见性" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">登录并进入项目列表</span>
+        </button>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+          会话到期重新登录后将自动核验权限并返回原页面
+        </p>
+      </form>
+
+      <!-- P02 Register Panel -->
+      <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" class="hidden flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">账号标识（必填）</span>
+          <input type="text" placeholder="用于登录与项目成员添加，如 zhang.min@company.cn" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">显示名称（必填）</span>
+          <input type="text" placeholder="例如：张敏（高级测试工程师）" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">设置密码</span>
+          <input type="password" placeholder="至少 8 位字符，包含字母与数字" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">确认密码</span>
+          <input type="password" placeholder="请再次输入密码" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">创建账号并前往登录</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="w-full max-w-6xl mx-auto text-center py-gutter-sm">
+    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">QwenQA V1.0 · Vue 3 + 百炼 Qwen 结构化测试评估工作台</p>
+  </footer>
+
+  <script>
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById('tab-login');
+      const regTab = document.getElementById('tab-register');
+      const loginPanel = document.getElementById('panel-login');
+      const regPanel = document.getElementById('panel-register');
+      if (mode === 'login') {
+        loginTab.setAttribute('aria-selected', 'true');
+        regTab.setAttribute('aria-selected', 'false');
+        loginTab.className = 'py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg transition-colors duration-state-change';
+        regTab.className = 'py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change';
+        loginPanel.classList.remove('hidden');
+        regPanel.classList.add('hidden');
+      } else {
+        regTab.setAttribute('aria-selected', 'true');
+        loginTab.setAttribute('aria-selected', 'false');
+        regTab.className = 'py-2 rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg transition-colors duration-state-change';
+        loginTab.className = 'py-2 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change';
+        regPanel.classList.remove('hidden');
+        loginPanel.classList.add('hidden');
+      }
+    }
+    function togglePwd(id, btn) {
+      const input = document.getElementById(id);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,19 @@
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .stripe-blue {
+      background: repeating-linear-gradient(45deg, #2563EB, #2563EB 4px, #60A5FA 4px, #60A5FA 7px);
+    }
+    .stripe-blue-soft {
+      background: repeating-linear-gradient(45deg, rgba(37,99,235,0.78), rgba(37,99,235,0.78) 4px, rgba(147,197,253,0.65) 4px, rgba(147,197,253,0.65) 7px);
+    }
+    .stripe-green {
+      background: repeating-linear-gradient(45deg, #16A34A, #16A34A 4px, #4ADE80 4px, #4ADE80 7px);
+    }
+    .stripe-rose {
+      background: repeating-linear-gradient(45deg, #DB2777, #DB2777 4px, #F472B6 4px, #F472B6 7px);
+    }
+    .insight-gradient {
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 52%, #D97706 100%);
+    }
+    .stripe-blue { background: repeating-linear-gradient(45deg, #2563EB, #2563EB 4px, #60A5FA 4px, #60A5FA 7px); }
+    .stripe-green { background: repeating-linear-gradient(45deg, #16A34A, #16A34A 4px, #4ADE80 4px, #4ADE80 7px); }
+    .stripe-amber { background: repeating-linear-gradient(45deg, #D97706, #D97706 4px, #FBBF24 4px, #FBBF24 7px); }
